@@ -20,16 +20,17 @@ public class Main {
             senhaDigitada = scanner.nextInt();
         }
 
-        while (opcaoEscolhida != 4) {
+        while (opcaoEscolhida != 5) {
             System.out.println("Bem vindo " + nomeBoasVindas + "!");
             System.out.println("1- Acessar status da conta");
-            System.out.println("2- Adicionar transação");
-            System.out.println("3- Adicionar investimento");
-            System.out.println("4- Sair");
+            System.out.println("2- Registrar entradas (ganhos)");
+            System.out.println("3- Registrar saídas (gastos)");
+            System.out.println("4- Adicionar investimento");
+            System.out.println("5- Sair");
             System.out.println("Escolha uma opção de 1 a 4:");
             opcaoEscolhida = scanner.nextInt();
 
-            if (opcaoEscolhida <= 0 || opcaoEscolhida > 4) {
+            if (opcaoEscolhida <= 0 || opcaoEscolhida > 5) {
                 System.out.println("Opção inválida, tente novamente\n");
 
             } else if (opcaoEscolhida == 1) {
@@ -44,11 +45,24 @@ public class Main {
                 System.out.println("\n***********************************************************");
 
             } else if (opcaoEscolhida == 2) {
-                System.out.println("Qual valor da sua transação? (não se esqueça do sinal de + e -)");
-                double valorTransacao = scanner.nextDouble();
-                saldo += valorTransacao;
+                System.out.println("Qual valor da entrada?");
+                double valorEntrada = scanner.nextDouble();
+                if (valorEntrada > 0) {
+                saldo += valorEntrada;
+                } else {
+                    System.out.println("Valor da entrada deve ser maior que 0\n");
+                }
 
             } else if (opcaoEscolhida == 3) {
+                System.out.println("Qual valor da saída?");
+                double valorSaida = scanner.nextDouble();
+                if (valorSaida > 0) {
+                    saldo -= valorSaida;
+                } else {
+                    System.out.println("O valor da saída deve ser inserido positivo e diferente de 0\n");
+                }
+
+            } else if (opcaoEscolhida == 4) {
                 System.out.println("Quanto você deseja investir?");
                 double novoInvestimento = scanner.nextDouble();
                 if (novoInvestimento > saldo) {
@@ -62,7 +76,7 @@ public class Main {
                     investido += novoInvestimento;
                 }
 
-            } else if (opcaoEscolhida == 4) {
+            } else if (opcaoEscolhida == 5) {
                 System.out.println("\nEncerrando programa...");
                 break;
 
