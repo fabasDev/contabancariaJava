@@ -15,9 +15,12 @@ public class Main {
         System.out.println("Digite sua senha para entrar no banco: ");
         int senhaDigitada = scanner.nextInt();
 
-        if (senhaDigitada == senha) {
+        while (senhaDigitada != senha) {
+            System.out.println("Senha incorreta, tente novamente...");
+            senhaDigitada = scanner.nextInt();
+        }
 
-        while (opcaoEscolhida > 0 && opcaoEscolhida < 4) {
+        while (opcaoEscolhida != 4) {
             System.out.println("Bem vindo " + nomeBoasVindas + "!");
             System.out.println("1- Acessar status da conta");
             System.out.println("2- Adicionar transação");
@@ -27,25 +30,37 @@ public class Main {
             opcaoEscolhida = scanner.nextInt();
 
             if (opcaoEscolhida <= 0 || opcaoEscolhida > 4) {
-                System.out.println("Opção inválida");
+                System.out.println("Opção inválida, tente novamente\n");
 
             } else if (opcaoEscolhida == 1) {
-                System.out.println("\n***********************************************************");
+                System.out.println("\n***********************************************************\n");
                 System.out.println("Nome: " + nomeCompleto);
                 System.out.println("Tipo de conta: " + tipoDeConta);
-                System.out.println("Seu saldo atual disponível para uso é: " + saldo + " Reais");
-                System.out.println("Você tem, atualmente, " + investido + " Reais investidos");
+                System.out.println("Saldo atual: " + saldo + " Reais");
+                System.out.println("Valor investido:" + investido + " Reais");
+                if (saldo < 0) {
+                    System.out.println("\nVOCÊ ESTA NEGATIVADO!!!!");
+                }
                 System.out.println("\n***********************************************************");
 
             } else if (opcaoEscolhida == 2) {
-                System.out.println("Qual valor da sual transação? (não se esqueça do sinal de + e -)");
+                System.out.println("Qual valor da sua transação? (não se esqueça do sinal de + e -)");
                 double valorTransacao = scanner.nextDouble();
                 saldo += valorTransacao;
 
             } else if (opcaoEscolhida == 3) {
                 System.out.println("Quanto você deseja investir?");
                 double novoInvestimento = scanner.nextDouble();
-                investido += novoInvestimento;
+                if (novoInvestimento > saldo) {
+                    System.out.println("Não é possível fazer essa operação, pois o valor do investimento é maior que o saldo.\n");
+
+                } else if (novoInvestimento <= 0) {
+                    System.out.println("Não é possível realizar a operação, pois o valor é menor ou igual a 0\n");
+
+                } else {
+                    saldo -= novoInvestimento;
+                    investido += novoInvestimento;
+                }
 
             } else if (opcaoEscolhida == 4) {
                 System.out.println("\nEncerrando programa...");
@@ -55,8 +70,6 @@ public class Main {
 
         }
 
-        } else {
-            System.out.println("\nSenha incorreta, tente novamente...");
-        }
     }
+
 }
