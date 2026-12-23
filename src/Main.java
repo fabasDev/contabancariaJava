@@ -27,7 +27,7 @@ public class Main {
             System.out.println("3- Registrar saídas (gastos)");
             System.out.println("4- Adicionar investimento");
             System.out.println("5- Sair");
-            System.out.println("Escolha uma opção de 1 a 4:");
+            System.out.println("Escolha uma opção de 1 a 5:");
             opcaoEscolhida = scanner.nextInt();
 
             if (opcaoEscolhida <= 0 || opcaoEscolhida > 5) {
